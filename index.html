@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gemini RAG Chatbot</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="logo">
+                <i class="fas fa-robot"></i
+                       >
+                <h2>Gemini RAG</h2>
+            </div>
+            
+            <button class="new-chat-btn" id="newChatBtn">
+                <i class="fas fa-plus"></i>
+                New Chat
+            </button>
+
+            <!-- PDF Upload Section -->
+            <div class="pdf-section">
+                <h3><i class="fas fa-file-pdf"></i> Knowledge Base</h3>
+                <div class="upload-area" id="uploadArea">
+                    <i class="fas fa-cloud-upload-alt"></i>
+                    <p>Drag & drop PDF or click to upload</p>
+                    <input type="file" id="pdfUpload" accept=".pdf" hidden>
+                </div>
+                <div class="upload-progress" id="uploadProgress" style="display: none;">
+                    <div class="progress-bar"></div>
+                </div>
+                <div class="documents-list" id="documentsList">
+                    <p class="no-docs">No PDFs uploaded yet</p>
+                </div>
+                <button class="clear-btn" id="clearDocsBtn">
+                    <i class="fas fa-trash"></i> Clear All
+                </button>
+            </div>
+            
+            <div class="chat-history">
+                <h3>Recent Chats</h3>
+                <ul id="chatHistoryList">
+                    <!-- Chat history will be added here -->
+                </ul>
+            </div>
+            
+            <div class="sidebar-footer">
+                <div class="user-info">
+                    <i class="fas fa-user-circle"></i>
+                    <span>Guest User</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Chat Area -->
+        <div class="main-content">
+            <div class="chat-header">
+                <h1>RAG Assistant</h1>
+                <p>Powered by Gemini 2.0 Flash - Answers only from your PDFs</p>
+            </div>
+
+            <div class="chat-messages" id="chatMessages">
+                <div class="message welcome-message">
+                    <div class="avatar">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <div class="message-content">
+                        <p>📚 Hello! I'm your RAG-powered assistant.</p>
+                        <p>Upload PDFs using the sidebar, then ask me questions. I'll only answer based on your documents!</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="chat-input-container">
+                <form id="chatForm">
+                    <textarea 
+                        id="userInput" 
+                        placeholder="Ask a question about your PDFs..." 
+                        rows="1"
+                    ></textarea>
+                    <button type="submit" id="sendButton">
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                </form>
+                <div class="input-footer">
+                    <span>Answers are strictly from uploaded PDFs only</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
